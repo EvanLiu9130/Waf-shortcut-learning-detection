@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.claude/
+
+# Raw datasets (6.9GB, see README for public dataset links instead)
+data/raw/
+ne_testw/data/
+
+# Trained model checkpoints (not needed to showcase the code)
+*.pt
+
+# Paper draft/backup docx files (keep only the final v6.1 PDF)
+*.docx
+
+# Paper-writing scratch files
+p62_current.txt
+p64_current.txt
+p66_current.txt
+p66_run2.txt
+p66_run4.txt
+para37.txt
+run_text.txt
+run9.txt
+scratch_paras.txt

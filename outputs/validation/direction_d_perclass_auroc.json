@@ -1,0 +1,53 @@
+{
+  "LSTM": {
+    "temperature": 1.259752869606018,
+    "per_open_class_auroc": {
+      "XSS": {
+        "n": 15,
+        "auroc": 0.9868293769638535
+      },
+      "Command_Injection": {
+        "n": 180,
+        "auroc": 0.9911476873717756
+      },
+      "Scanner": {
+        "n": 1930,
+        "auroc": 0.9917711382378331
+      }
+    }
+  },
+  "Transformer": {
+    "temperature": 1.3009415864944458,
+    "per_open_class_auroc": {
+      "XSS": {
+        "n": 15,
+        "auroc": 0.9701221166133961
+      },
+      "Command_Injection": {
+        "n": 180,
+        "auroc": 0.9707255456844395
+      },
+      "Scanner": {
+        "n": 1930,
+        "auroc": 0.9868016182377206
+      }
+    }
+  },
+  "GNN": {
+    "temperature": 0.009999999776482582,
+    "per_open_class_auroc": {
+      "XSS": {
+        "n": 2,
+        "auroc": 0.4985715482183903
+      },
+      "Command_Injection": {
+        "n": 74,
+        "auroc": 0.5323552062471092
+      },
+      "Scanner": {
+        "n": 909,
+        "auroc": 0.5084858777616937
+      }
+    }
+  }
+}

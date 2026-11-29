@@ -1,0 +1,98 @@
+2026-05-29 20:33:04,234 INFO Loading data (same splits as training)...
+2026-05-29 20:33:04,489 INFO OWASP loaded: 142,687 rows
+label
+LFI                  49876
+Bot                  47679
+Scanner              36905
+Command_Injection     4164
+SQLi                  3832
+XSS                    231
+Name: count, dtype: int64
+2026-05-29 20:33:26,595 INFO Kaggle loaded: 10,365,152 rows, columns: ['remote_addr', 'timestamp', 'request_method', 'url_path', 'query_string', 'status_code', 'post_body_len', 'http_referer', 'http_user_agent', 'content_type', 'label']
+C:\Users\user\Desktop\prj for claude\論文實驗_Kaggle\data\preprocess.py:110: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  ts = pd.to_datetime(ts_col, errors="coerce")
+2026-05-29 20:33:59,614 INFO Clean: 10,507,839 → 8,672,041 rows
+2026-05-29 20:34:01,465 INFO Balanced (XSS excluded):
+label
+NORMAL               6850
+LFI                  1370
+Command_Injection    1370
+Bot                  1370
+SQLi                 1370
+Scanner              1370
+Name: count, dtype: int64
+2026-05-29 20:34:02,719 INFO Split — train:9,589 val:1,370 test:2,741
+2026-05-29 20:34:03,007 INFO 
+============================================================
+Direction A — Re-eval (fixed AUC)
+============================================================
+2026-05-29 20:34:05,191 INFO [A/LSTM] F1=0.9173  PR-AUC=0.9479  MCC=0.9322
+2026-05-29 20:34:06,753 INFO [A/Transformer] F1=0.9014  PR-AUC=0.9464  MCC=0.9236
+2026-05-29 20:34:08,537 INFO [A/GNN] F1=0.9631  PR-AUC=0.9622  MCC=0.9443
+2026-05-29 20:34:08,539 INFO Saved → outputs\fixed_v2\results_A.json
+2026-05-29 20:34:08,539 INFO 
+============================================================
+Direction B — Re-eval (fixed AUC)
+============================================================
+2026-05-29 20:34:09,980 INFO [B/Full/LSTM] F1=0.9251  PR-AUC=0.9656  MCC=0.9433
+2026-05-29 20:34:11,464 INFO [B/Full/Transformer] F1=0.9189  PR-AUC=0.9487  MCC=0.9384
+2026-05-29 20:34:13,047 INFO [B/Full/GNN] F1=0.9466  PR-AUC=0.9641  MCC=0.9303
+2026-05-29 20:34:14,519 INFO [B/Browser-Limited/LSTM] F1=0.7888  PR-AUC=0.8308  MCC=0.8336
+2026-05-29 20:34:15,940 INFO [B/Browser-Limited/Transformer] F1=0.7843  PR-AUC=0.8095  MCC=0.8277
+2026-05-29 20:34:17,470 INFO [B/Browser-Limited/GNN] F1=0.8013  PR-AUC=0.8710  MCC=0.8065
+2026-05-29 20:34:18,841 INFO [B/Minimal/LSTM] F1=0.4218  PR-AUC=0.4352  MCC=0.4443
+2026-05-29 20:34:20,286 INFO [B/Minimal/Transformer] F1=0.3821  PR-AUC=0.4439  MCC=0.4194
+2026-05-29 20:34:21,979 INFO [B/Minimal/GNN] F1=0.3984  PR-AUC=0.4487  MCC=0.3391
+2026-05-29 20:34:21,979 INFO 
+[B] ΔF1 vs Full:
+2026-05-29 20:34:21,979 INFO   LSTM Browser-Limited: ΔF1=+0.1363
+2026-05-29 20:34:21,979 INFO   LSTM Minimal: ΔF1=+0.5033
+2026-05-29 20:34:21,979 INFO   Transformer Browser-Limited: ΔF1=+0.1347
+2026-05-29 20:34:21,979 INFO   Transformer Minimal: ΔF1=+0.5369
+2026-05-29 20:34:21,979 INFO   GNN Browser-Limited: ΔF1=+0.1453
+2026-05-29 20:34:21,979 INFO   GNN Minimal: ΔF1=+0.5482
+2026-05-29 20:34:21,981 INFO Saved → outputs\fixed_v2\results_B.json
+2026-05-29 20:34:21,981 INFO 
+============================================================
+Direction C — Re-eval attacks (no re-training)
+============================================================
+2026-05-29 20:34:32,399 INFO [C/LSTM] Std=0.9173  FGSM_ΔF1=+0.8774  PGD_ΔF1=+0.8821  AdvStd=0.8955  AdvPGD=0.6033  Recovery=+0.5680
+2026-05-29 20:34:51,491 INFO [C/Transformer] Std=0.9014  FGSM_ΔF1=+0.8707  PGD_ΔF1=+0.8655  AdvStd=0.3877  AdvPGD=0.2377  Recovery=+0.2018
+2026-05-29 20:34:54,015 INFO [C/GNN] Std=0.9631  FGSM_ΔF1=+0.8903  PGD_ΔF1=+0.8984  AdvStd=0.8992  AdvPGD=0.0194  Recovery=-0.0452
+2026-05-29 20:34:54,017 INFO Saved → outputs\fixed_v2\results_C.json
+2026-05-29 20:34:54,266 INFO OWASP loaded: 142,687 rows
+label
+LFI                  49876
+Bot                  47679
+Scanner              36905
+Command_Injection     4164
+SQLi                  3832
+XSS                    231
+Name: count, dtype: int64
+2026-05-29 20:35:15,743 INFO Kaggle loaded: 10,365,152 rows, columns: ['remote_addr', 'timestamp', 'request_method', 'url_path', 'query_string', 'status_code', 'post_body_len', 'http_referer', 'http_user_agent', 'content_type', 'label']
+C:\Users\user\Desktop\prj for claude\論文實驗_Kaggle\data\preprocess.py:110: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  ts = pd.to_datetime(ts_col, errors="coerce")
+2026-05-29 20:35:48,525 INFO Clean: 10,507,839 → 8,672,041 rows
+2026-05-29 20:35:58,322 INFO Balanced (XSS excluded):
+label
+NORMAL    3288
+LFI       1096
+SQLi      1096
+Bot       1096
+Name: count, dtype: int64
+2026-05-29 20:37:24,850 INFO 
+============================================================
+Direction D — Re-eval with Temperature Scaling
+============================================================
+2026-05-29 20:37:28,675 INFO Temperature Scaling: T = 1.2598
+2026-05-29 20:41:13,585 INFO [D/LSTM] T=1.260  ClosedF1=0.7488  AUROC=0.9917  thr=0.990  FPR=0.010  FNR=0.380
+2026-05-29 20:41:19,620 INFO Temperature Scaling: T = 1.3009
+2026-05-29 20:45:13,052 INFO [D/Transformer] T=1.301  ClosedF1=0.7412  AUROC=0.9853  thr=0.990  FPR=0.063  FNR=0.010
+2026-05-29 20:46:22,474 INFO Temperature Scaling: T = 0.0100
+2026-05-29 20:46:27,417 INFO [D/GNN] T=0.010  ClosedF1=0.6056  AUROC=0.5103  thr=0.990  FPR=0.000  FNR=0.993
+2026-05-29 20:46:27,627 INFO Saved → outputs\fixed_v2\results_D.json
+2026-05-29 20:46:27,628 INFO 
+============================================================
+2026-05-29 20:46:27,628 INFO Re-evaluation complete.
+2026-05-29 20:46:27,628 INFO Results in: outputs/fixed_v2/results_{A,B,C,D}.json
+2026-05-29 20:46:27,628 INFO ============================================================

@@ -1,0 +1,50 @@
+2026-05-30 23:42:43,070 INFO Loading data...
+2026-05-30 23:42:43,317 INFO OWASP loaded: 142,687 rows
+label
+LFI                  49876
+Bot                  47679
+Scanner              36905
+Command_Injection     4164
+SQLi                  3832
+XSS                    231
+Name: count, dtype: int64
+2026-05-30 23:43:18,617 INFO Kaggle loaded: 10,365,152 rows, columns: ['remote_addr', 'timestamp', 'request_method', 'url_path', 'query_string', 'status_code', 'post_body_len', 'http_referer', 'http_user_agent', 'content_type', 'label']
+C:\Users\user\Desktop\prj for claude\論文實驗_Kaggle\data\preprocess.py:110: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  ts = pd.to_datetime(ts_col, errors="coerce")
+2026-05-30 23:43:51,727 INFO Clean: 10,507,839 → 8,672,041 rows
+2026-05-30 23:43:53,572 INFO Balanced (XSS excluded):
+label
+NORMAL               6850
+LFI                  1370
+Command_Injection    1370
+Bot                  1370
+SQLi                 1370
+Scanner              1370
+Name: count, dtype: int64
+2026-05-30 23:43:55,347 INFO OWASP loaded: 142,687 rows
+label
+LFI                  49876
+Bot                  47679
+Scanner              36905
+Command_Injection     4164
+SQLi                  3832
+XSS                    231
+Name: count, dtype: int64
+2026-05-30 23:44:16,017 INFO Kaggle loaded: 10,365,152 rows, columns: ['remote_addr', 'timestamp', 'request_method', 'url_path', 'query_string', 'status_code', 'post_body_len', 'http_referer', 'http_user_agent', 'content_type', 'label']
+C:\Users\user\Desktop\prj for claude\論文實驗_Kaggle\data\preprocess.py:110: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  ts = pd.to_datetime(ts_col, errors="coerce")
+2026-05-30 23:44:46,616 INFO Clean: 10,507,839 → 8,672,041 rows
+2026-05-30 23:44:56,106 INFO Balanced (XSS excluded):
+label
+NORMAL    3288
+LFI       1096
+SQLi      1096
+Bot       1096
+Name: count, dtype: int64
+2026-05-30 23:46:26,970 INFO Processing LSTM...
+2026-05-30 23:50:25,091 INFO Saved: outputs\fixed_v2\cm_D_binary_LSTM.png  TP=1317 TN=353880 FP=3729 FN=808
+2026-05-30 23:50:25,091 INFO Processing Transformer...
+2026-05-30 23:57:28,855 INFO Saved: outputs\fixed_v2\cm_D_binary_Transformer.png  TP=2104 TN=334997 FP=22612 FN=21
+2026-05-30 23:57:28,855 INFO Processing GNN...
+2026-05-30 23:58:57,660 INFO Saved: outputs\fixed_v2\cm_D_binary_GNN.png  TP=7 TN=107430 FP=29 FN=978
+2026-05-30 23:58:57,660 INFO Done.

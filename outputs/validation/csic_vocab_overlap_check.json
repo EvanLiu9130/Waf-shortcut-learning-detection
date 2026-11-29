@@ -1,0 +1,187 @@
+{
+  "note": "CSIC-side NORMAL/ATTACK vocabulary overlap, using the same vocab_overlap_analysis() logic as source_leakage_check.json's part_a_vocab_overlap (Kaggle vs OWASP), applied instead to CSIC 2010's own NORMAL vs ATTACK split. Field names n_unique_kaggle/n_unique_owasp are reused from that function and correspond to CSIC's NORMAL/ATTACK sides respectively, not to Kaggle or OWASP.",
+  "csic_vocab_overlap": {
+    "request_method": {
+      "n_unique_kaggle": 2,
+      "n_unique_owasp": 3,
+      "n_shared": 2,
+      "jaccard": 0.666667,
+      "frac_owasp_values_also_in_kaggle": 0.666667,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "GET": 19255,
+        "POST": 5556
+      },
+      "top5_owasp": {
+        "GET": 14951,
+        "POST": 9463,
+        "PUT": 397
+      }
+    },
+    "status_code": {
+      "n_unique_kaggle": 1,
+      "n_unique_owasp": 1,
+      "n_shared": 1,
+      "jaccard": 1.0,
+      "frac_owasp_values_also_in_kaggle": 1.0,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "200": 24811
+      },
+      "top5_owasp": {
+        "200": 24811
+      }
+    },
+    "content_type": {
+      "n_unique_kaggle": 2,
+      "n_unique_owasp": 2,
+      "n_shared": 2,
+      "jaccard": 1.0,
+      "frac_owasp_values_also_in_kaggle": 1.0,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "unknown": 19255,
+        "application/x-www-form-urlencoded": 5556
+      },
+      "top5_owasp": {
+        "unknown": 14951,
+        "application/x-www-form-urlencoded": 9860
+      }
+    },
+    "user_agent": {
+      "n_unique_kaggle": 1,
+      "n_unique_owasp": 1,
+      "n_shared": 1,
+      "jaccard": 1.0,
+      "frac_owasp_values_also_in_kaggle": 1.0,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like": 24811
+      },
+      "top5_owasp": {
+        "Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like": 24811
+      }
+    },
+    "referrer": {
+      "n_unique_kaggle": 1,
+      "n_unique_owasp": 1,
+      "n_shared": 1,
+      "jaccard": 1.0,
+      "frac_owasp_values_also_in_kaggle": 1.0,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "": 24811
+      },
+      "top5_owasp": {
+        "": 24811
+      }
+    }
+  },
+  "kaggle_owasp_vocab_overlap_reference": {
+    "request_method": {
+      "n_unique_kaggle": 4,
+      "n_unique_owasp": 6,
+      "n_shared": 3,
+      "jaccard": 0.428571,
+      "frac_owasp_values_also_in_kaggle": 0.5,
+      "frac_kaggle_values_also_in_owasp": 0.75,
+      "top5_kaggle": {
+        "GET": 6784,
+        "POST": 51,
+        "HEAD": 14,
+        "OPTIONS": 1
+      },
+      "top5_owasp": {
+        "GET": 5124,
+        "POST": 1706,
+        "HEAD": 16,
+        "PROPFIND": 2,
+        "CONNECT": 1
+      }
+    },
+    "status_code": {
+      "n_unique_kaggle": 7,
+      "n_unique_owasp": 11,
+      "n_shared": 5,
+      "jaccard": 0.384615,
+      "frac_owasp_values_also_in_kaggle": 0.454545,
+      "frac_kaggle_values_also_in_owasp": 0.714286,
+      "top5_kaggle": {
+        "200": 6622,
+        "302": 110,
+        "404": 37,
+        "304": 34,
+        "499": 26
+      },
+      "top5_owasp": {
+        "404": 2796,
+        "403": 2015,
+        "301": 1093,
+        "503": 536,
+        "302": 147
+      }
+    },
+    "content_type": {
+      "n_unique_kaggle": 1,
+      "n_unique_owasp": 19,
+      "n_shared": 1,
+      "jaccard": 0.052632,
+      "frac_owasp_values_also_in_kaggle": 0.052632,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "unknown": 6850
+      },
+      "top5_owasp": {
+        "unknown": 5348,
+        "application/x-www-form-urlencoded": 992,
+        "multipart/form-data": 277,
+        "application/json": 74,
+        "text/html": 68
+      }
+    },
+    "user_agent": {
+      "n_unique_kaggle": 1388,
+      "n_unique_owasp": 815,
+      "n_shared": 57,
+      "jaccard": 0.026561,
+      "frac_owasp_values_also_in_kaggle": 0.069939,
+      "frac_kaggle_values_also_in_owasp": 0.041066,
+      "top5_kaggle": {
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH": 593,
+        "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHT": 557,
+        "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gec": 542,
+        "Mozilla/5.0 (Windows NT 6.1; rv:64.0) Gecko/20100101 Firefox/64.": 292,
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:64.0) Gecko/2010010": 259
+      },
+      "top5_owasp": {
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH": 1668,
+        "Mozilla/5.0 (compatible; BLEXBot/1.0; +https://help.seranking.co": 820,
+        "unknown": 437,
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWe": 302,
+        "Mozilla/5.0 (Linux; Android 7.0; SM-G892A Bulid/NRD90M; wv) Appl": 268
+      }
+    },
+    "referrer": {
+      "n_unique_kaggle": 2781,
+      "n_unique_owasp": 173,
+      "n_shared": 3,
+      "jaccard": 0.001017,
+      "frac_owasp_values_also_in_kaggle": 0.017341,
+      "frac_kaggle_values_also_in_owasp": 0.001079,
+      "top5_kaggle": {
+        "": 688,
+        "https://www.zanbil.ir/": 293,
+        "https://znbl.ir/static/bundle-bundle_site_head.css": 239,
+        "https://www.zanbil.ir/browse/home-appliances/%D9%84%D9%88%D8%A7%": 169,
+        "https://www.zanbil.ir/m": 92
+      },
+      "top5_owasp": {
+        "": 5791,
+        "https://d_aac61dd9c6.hu/": 352,
+        "www.google.com": 272,
+        "https://d_797a80905e.hu/wp-login.php": 56,
+        "https://d_efdff18849.hu/2015/03/12/gyogyithato-lehet-a-sugarbete": 13
+      }
+    }
+  }
+}

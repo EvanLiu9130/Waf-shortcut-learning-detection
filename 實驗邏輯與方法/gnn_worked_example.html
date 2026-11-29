@@ -1,0 +1,321 @@
+<title>GNN Worked Example</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #fafaf8;
+  --surface-1: #ffffff;
+  --surface-2: #f1f0ec;
+  --border: #e2e0d8;
+  --text-primary: #17160f;
+  --text-secondary: #55534a;
+  --text-muted: #8b8878;
+  --accent: #2a78d6;
+  --s-bot: #2a78d6;
+  --s-cmdi: #eb6834;
+  --s-lfi: #1baf7a;
+  --s-sqli: #eda100;
+  --s-scanner: #e87ba4;
+  --s-xss: #008300;
+  --normal: #4a3aa7;
+  --warn-bg: #fbe9d9;
+  --warn-border: #e0aa66;
+  --warn-text: #6b4310;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #14140f;
+    --surface-1: #1c1c16;
+    --surface-2: #262620;
+    --border: #3a3930;
+    --text-primary: #f5f4ec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8b8878;
+    --accent: #3987e5;
+    --s-bot: #3987e5;
+    --s-cmdi: #d95926;
+    --s-lfi: #199e70;
+    --s-sqli: #c98500;
+    --s-scanner: #d55181;
+    --s-xss: #35a835;
+    --normal: #9085e9;
+    --warn-bg: #3a2a12;
+    --warn-border: #8a6320;
+    --warn-text: #f0c98a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #14140f;
+  --surface-1: #1c1c16;
+  --surface-2: #262620;
+  --border: #3a3930;
+  --text-primary: #f5f4ec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8b8878;
+  --accent: #3987e5;
+  --s-bot: #3987e5;
+  --s-cmdi: #d95926;
+  --s-lfi: #199e70;
+  --s-sqli: #c98500;
+  --s-scanner: #d55181;
+  --s-xss: #35a835;
+  --normal: #9085e9;
+  --warn-bg: #3a2a12;
+  --warn-border: #8a6320;
+  --warn-text: #f0c98a;
+}
+
+.viz-root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 0 0 64px 0;
+}
+.viz-root * { box-sizing: border-box; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px; }
+
+.hero { margin-bottom: 40px; }
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px 0; font-weight: 600;
+}
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px 0; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.55; margin: 0; }
+
+section { margin-bottom: 48px; }
+h2 { font-size: 20px; margin: 0 0 6px 0; letter-spacing: -0.005em; }
+.section-note { font-size: 14px; color: var(--text-secondary); max-width: 680px; line-height: 1.55; margin: 0 0 20px 0; }
+
+/* dataset cards */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.card-meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.stack > span { display: block; height: 100%; }
+.legend-mini { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--text-secondary); }
+.legend-mini .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.card-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* chart panels */
+.panel {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px 20px 12px; margin-bottom: 16px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+.panel-title { font-size: 14px; font-weight: 600; }
+.panel-range { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 8px 0; }
+.legend .item { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.axis-label { font-size: 10px; fill: var(--text-muted); font-family: "JetBrains Mono", ui-monospace, monospace; }
+.gridline { stroke: var(--border); stroke-width: 1; }
+.tooltip {
+  position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; transition: opacity 0.1s; z-index: 5; white-space: nowrap;
+}
+.tooltip .t-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.tooltip .t-row { display: flex; justify-content: space-between; gap: 10px; }
+.tooltip .t-row .sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+.chart-wrap { position: relative; }
+.crosshair { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+
+.gap-note {
+  display: flex; align-items: flex-start; gap: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border);
+  border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--warn-text); line-height: 1.5; margin-top: 10px;
+}
+.gap-note svg { flex-shrink: 0; margin-top: 2px; }
+
+/* GNN diagram */
+.gnn-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+.diagram { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.stat-col { display: flex; flex-direction: column; gap: 12px; }
+.stat-block { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.stat-block .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.stat-block .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: 600; }
+.stat-block .value .of { font-size: 15px; color: var(--text-muted); font-weight: 400; }
+.stat-block .foot { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+.bar-compare { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.bar-row .barbg { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar-row .barfill { height: 100%; border-radius: 4px; }
+.bar-row .n { font-family: "JetBrains Mono", ui-monospace, monospace; text-align: right; color: var(--text-secondary); }
+
+table.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.compare-table th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--border); }
+table.compare-table td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.compare-table tr:last-child td { border-bottom: none; }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.pill.risk { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+.foot-note { font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px; line-height: 1.6; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+@media (max-width: 720px) {
+  .card-row { grid-template-columns: 1fr; }
+  .gnn-layout { grid-template-columns: 1fr; }
+}
+</style>
+
+<style>
+.step-flow { display: flex; align-items: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.step-box { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.step-arrow { color: var(--text-muted); font-size: 16px; }
+table.raw-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 12px 0; }
+table.raw-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.raw-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; white-space: nowrap; }
+table.raw-table tr:last-child td { border-bottom: none; }
+.hl-cell { background: var(--warn-bg); color: var(--warn-text); border-radius: 4px; padding: 2px 6px; }
+.window-strip { display: flex; gap: 4px; margin: 14px 0; overflow-x: auto; padding-bottom: 4px; }
+.window-cell { min-width: 64px; height: 52px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-family: ui-monospace, monospace; flex-shrink: 0; }
+.window-cell.real { background: var(--normal); color: white; }
+.window-cell.pad { background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--border); }
+.legend-edge { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: 8px 0; }
+.legend-edge .item { display: flex; align-items: center; gap: 6px; }
+.legend-edge .swatch { width: 22px; height: 2px; }
+</style>
+
+<div class="viz-root"><div class="wrap" style="padding-top:32px; max-width:920px;">
+  <p class="eyebrow">老師要求：完整理解資料使用與模型操作 · 真實範例逐步拆解</p>
+  <h1 style="font-size:24px;">一個真實 session 從原始 log 到 GNN 圖的完整路徑</h1>
+  <p class="sub">用 OWASP 真實資料裡的一個 session（IP <span class="mono">100.100.158.212</span>，4 筆請求，全部標記為 Bot）示範，不是示意圖——每一步的數字都能對回原始檔案 <span class="mono">data/raw/owasp_v2.csv</span>。</p>
+
+  <div class="step-flow">
+    <div class="step-box">1. 原始 log（4 筆）</div><div class="step-arrow">-&gt;</div>
+    <div class="step-box">2. extract_features()</div><div class="step-arrow">-&gt;</div>
+    <div class="step-box">3. clean()</div><div class="step-arrow">-&gt;</div>
+    <div class="step-box">4. GNN 建圖 / LSTM 滑動視窗</div>
+  </div>
+
+  <h2 style="font-size:16px; margin-top:32px;">1. 原始資料 — 這個 session 實際發生的 4 筆請求</h2>
+  <table class="raw-table">
+    <thead><tr><th>#</th><th>timestamp</th><th>url_path</th><th>status</th><th>user_agent</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>2025-07-29 15:02:57</td><td>/index.php</td><td>403</td><td>YandexBot/3.0</td></tr>
+      <tr><td>1</td><td>2025-08-01 17:35:36</td><td>/d_022219ab/d_482bc20a</td><td>403</td><td>YandexBot/3.0</td></tr>
+      <tr><td>2</td><td>2025-08-11 21:02:28</td><td>/d_6fc7ed2a</td><td>403</td><td>YandexBot/3.0</td></tr>
+      <tr><td>3</td><td>2025-08-14 23:49:00</td><td>/d_700cac34</td><td>403</td><td>YandexBot/3.0</td></tr>
+    </tbody>
+  </table>
+  <p class="section-note">這是一個典型的慢速掃描型 bot：同一個 IP，隔了 3~10 天才發一次請求，路徑長度不太一樣。</p>
+
+  <h2 style="font-size:16px; margin-top:32px;">2. extract_features()：算出 url_depth 跟真實請求間隔</h2>
+  <table class="raw-table">
+    <thead><tr><th>#</th><th>url_depth</th><th>query_len</th><th>真實間隔（跟上一筆）</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>1</td><td>59</td><td class="mono">-- (第一筆)</td></tr>
+      <tr><td>1</td><td>2</td><td>0</td><td class="mono">268,359 秒（約 74.5 小時）</td></tr>
+      <tr><td>2</td><td>1</td><td>0</td><td class="mono">876,412 秒（約 243.4 小時，10 天多）</td></tr>
+      <tr><td>3</td><td>1</td><td>0</td><td class="mono">269,192 秒（約 74.8 小時）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-size:16px; margin-top:32px;">3. clean()：這一步會把上面的間隔全部清洗掉 — 這是額外查證才發現的細節</h2>
+  <table class="raw-table">
+    <thead><tr><th>#</th><th>真實間隔</th><th>是否 &gt;3600 秒（判定為異常）</th><th>清洗後實際值</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="mono">0.0 秒</td><td>否</td><td class="mono">0.0</td></tr>
+      <tr><td>1</td><td class="mono">268,359 秒</td><td>是 -&gt; NaN</td><td class="hl-cell mono">約 1.0（全資料集中位數填補）</td></tr>
+      <tr><td>2</td><td class="mono">876,412 秒</td><td>是 -&gt; NaN</td><td class="hl-cell mono">約 1.0（全資料集中位數填補）</td></tr>
+      <tr><td>3</td><td class="mono">269,192 秒</td><td>是 -&gt; NaN</td><td class="hl-cell mono">約 1.0（全資料集中位數填補）</td></tr>
+    </tbody>
+  </table>
+  <div class="gap-note">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1L15 14H1L8 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6V9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.7" fill="currentColor"/></svg>
+    <div><strong>這是額外查證發現的細節，論文沒有寫到這麼細：</strong>clean() 把任何超過 1 小時的請求間隔都當成「異常值」，用全資料集的中位數（約 1 秒）取代。這個慢速 bot 實際上是每隔幾天才回來一次，清洗後這個「慢」的訊號完全消失，變成看起來跟正常請求間隔差不多。這不是 bug，是設計選擇（避免離群值影響 scaler），但代表 inter_request_time 這個特徵對「低頻/慢速掃描」類型的攻擊者其實沒有鑑別力。</div>
+  </div>
+
+  <h2 style="font-size:16px; margin-top:32px;">4a. GNN 怎麼把這 4 筆變成一張圖</h2>
+  <p class="section-note">建邊規則：時序邊（i -&gt; i+1，把請求串成時間順序）+ 相似邊（url_depth 相同的兩兩互連）。這個 session 的 depth 序列是 <span class="mono">[1, 2, 1, 1]</span> — 節點 0、2、3 深度相同會兩兩互連，節點 1（唯一 depth=2）沒有相似邊。</p>
+  <div class="legend-edge">
+    <div class="item"><span class="swatch" style="background:var(--accent);"></span>時序邊（3 條：0-&gt;1-&gt;2-&gt;3）</div>
+    <div class="item"><span class="swatch" style="border-top:2px dashed var(--s-cmdi);"></span>深度相似邊（6 條：0&lt;-&gt;2、0&lt;-&gt;3、2&lt;-&gt;3）</div>
+  </div>
+  <div class="diagram">
+    <svg width="100%" height="200" viewBox="0 0 400 200" id="real-graph-svg"></svg>
+  </div>
+
+  <h2 style="font-size:16px; margin-top:32px;">4b. 同一個 session，LSTM/Transformer 看到的是什麼</h2>
+  <p class="section-note">同一批 4 筆請求，滑動視窗（L=10, stride=5）只會產生 <strong>1 個視窗</strong>（因為 4 筆 &lt; 10，不足以切出第二個視窗），剩下 6 步全部補零：</p>
+  <div class="window-strip">
+    <div class="window-cell real">t=0<br/>真實</div>
+    <div class="window-cell real">t=1<br/>真實</div>
+    <div class="window-cell real">t=2<br/>真實</div>
+    <div class="window-cell real">t=3<br/>真實</div>
+    <div class="window-cell pad">t=4<br/>padding</div>
+    <div class="window-cell pad">t=5<br/>padding</div>
+    <div class="window-cell pad">t=6<br/>padding</div>
+    <div class="window-cell pad">t=7<br/>padding</div>
+    <div class="window-cell pad">t=8<br/>padding</div>
+    <div class="window-cell pad">t=9<br/>padding</div>
+  </div>
+  <p class="section-note">這個視窗的標籤 = 4 筆真實資料標籤的多數決（這裡全部是 Bot，沒有爭議）。GNN 在這個例子裡因為 n=4&gt;=2，會建圖評分；如果這個 session 只有 1 筆請求，GNN 會直接跳過，但 LSTM/Transformer 仍會產生 1 個視窗（9 步 padding + 1 步真實）。</p>
+
+  <div class="foot-note">來源：<span class="mono">data/raw/owasp_v2.csv</span>（session_id=100.100.158.212）、<span class="mono">data/preprocess.py::extract_features/clean</span>、<span class="mono">data/dataset.py::GNNSessionDataset._build_graphs / TrafficSessionDataset</span> 程式碼邏輯手動追蹤而成，非模型實際訓練輸出（此 session 是否進入平衡池取樣未逐一核對）。</div>
+</div></div>
+<script>
+(function(){
+
+  function resolveVar(v){
+    if (!v.startsWith('var(')) return v;
+    const name = v.slice(4, -1);
+    return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+  }
+
+  function drawRealGraph(){
+    const svg = document.getElementById('real-graph-svg');
+    svg.innerHTML = '';
+    const ns = 'http://www.w3.org/2000/svg';
+    const positions = [[60,100],[160,40],[260,100],[340,160]];
+    const labels = [['0','depth=1'], ['1','depth=2'], ['2','depth=1'], ['3','depth=1']];
+    const temporal = [[0,1],[1,2],[2,3]];
+    const similarity = [[0,2],[0,3],[2,3]];
+
+    similarity.forEach(([a,b]) => {
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1', positions[a][0]); line.setAttribute('y1', positions[a][1]);
+      line.setAttribute('x2', positions[b][0]); line.setAttribute('y2', positions[b][1]);
+      line.setAttribute('stroke', resolveVar('var(--s-cmdi)')); line.setAttribute('stroke-width','1.5');
+      line.setAttribute('stroke-dasharray','5 4'); line.setAttribute('opacity','0.7');
+      svg.appendChild(line);
+    });
+    temporal.forEach(([a,b]) => {
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1', positions[a][0]); line.setAttribute('y1', positions[a][1]);
+      line.setAttribute('x2', positions[b][0]); line.setAttribute('y2', positions[b][1]);
+      line.setAttribute('stroke', resolveVar('var(--accent)')); line.setAttribute('stroke-width','2.5');
+      line.setAttribute('marker-end','url(#arrow2)');
+      svg.appendChild(line);
+    });
+    positions.forEach((p,i) => {
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 22);
+      c.setAttribute('fill', resolveVar('var(--surface-1)'));
+      c.setAttribute('stroke', resolveVar('var(--normal)')); c.setAttribute('stroke-width','2');
+      svg.appendChild(c);
+      const lines = labels[i];
+      lines.forEach((ln,li) => {
+        const t = document.createElementNS(ns,'text');
+        t.setAttribute('x', p[0]); t.setAttribute('y', p[1] + (li===0? -2 : 11));
+        t.setAttribute('text-anchor','middle');
+        t.setAttribute('style', 'font-size:' + (li===0?'12px':'9px') + '; fill:var(--text-primary); font-family:ui-monospace,monospace; font-weight:' + (li===0?'700':'400') + ';');
+        t.textContent = ln;
+        svg.appendChild(t);
+      });
+    });
+    const defs = document.createElementNS(ns,'defs');
+    defs.innerHTML = '<marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="' + resolveVar('var(--accent)') + '"/></marker>';
+    svg.appendChild(defs);
+  }
+  drawRealGraph();
+  window.addEventListener('resize', drawRealGraph);
+})();
+</script>

@@ -1,0 +1,172 @@
+{
+  "B": {
+    "Full": {
+      "LSTM": {
+        "f1_macro": 0.9250918942788277,
+        "attack_f1": 0.9976470588235294,
+        "precision": 0.9240402026612332,
+        "recall": 0.9276185504692593,
+        "pr_auc": 0.9656118559522101,
+        "mcc": 0.943272713725009,
+        "f1_per_class": {
+          "NORMAL": 0.9988,
+          "SQLi": 0.9261,
+          "XSS": 0.0,
+          "LFI": 0.8226,
+          "Command_Injection": 0.895,
+          "Bot": 0.9791,
+          "Scanner": 0.929
+        },
+        "report": "(see log)"
+      },
+      "Transformer": {
+        "f1_macro": 0.9189470753759986,
+        "attack_f1": 0.9976507439310884,
+        "precision": 0.9184524506794648,
+        "recall": 0.9207960838783779,
+        "pr_auc": 0.9486631364696486,
+        "mcc": 0.9383954533637614,
+        "f1_per_class": {
+          "NORMAL": 0.9988,
+          "SQLi": 0.9208,
+          "XSS": 0.0,
+          "LFI": 0.827,
+          "Command_Injection": 0.88,
+          "Bot": 0.9746,
+          "Scanner": 0.9125
+        },
+        "report": "(see log)"
+      },
+      "GNN": {
+        "f1_macro": 0.946575056619476,
+        "attack_f1": 0.9964664310954063,
+        "precision": 0.9652389277389277,
+        "recall": 0.931765605875153,
+        "pr_auc": 0.9641192918271271,
+        "mcc": 0.9303198782096015,
+        "f1_per_class": {
+          "NORMAL": 0.9873,
+          "SQLi": 0.9333,
+          "XSS": 0.0,
+          "LFI": 0.902,
+          "Command_Injection": 0.9425,
+          "Bot": 1.0,
+          "Scanner": 0.9143
+        },
+        "report": "(see log)"
+      }
+    },
+    "Browser-Limited": {
+      "LSTM": {
+        "f1_macro": 0.7888241587523054,
+        "attack_f1": 0.9874411302982732,
+        "precision": 0.844621910922272,
+        "recall": 0.7719058773290732,
+        "pr_auc": 0.8308262032401522,
+        "mcc": 0.8335766886285642,
+        "f1_per_class": {
+          "NORMAL": 0.9938,
+          "SQLi": 0.7081,
+          "XSS": 0.0,
+          "LFI": 0.708,
+          "Command_Injection": 0.6961,
+          "Bot": 0.9156,
+          "Scanner": 0.7113
+        },
+        "report": "(see log)"
+      },
+      "Transformer": {
+        "f1_macro": 0.7842691993361504,
+        "attack_f1": 0.9826771653543307,
+        "precision": 0.8206569153590039,
+        "recall": 0.7709818720545188,
+        "pr_auc": 0.80948328595129,
+        "mcc": 0.8277014548642336,
+        "f1_per_class": {
+          "NORMAL": 0.9915,
+          "SQLi": 0.6707,
+          "XSS": 0.0,
+          "LFI": 0.7266,
+          "Command_Injection": 0.701,
+          "Bot": 0.9156,
+          "Scanner": 0.7002
+        },
+        "report": "(see log)"
+      },
+      "GNN": {
+        "f1_macro": 0.8013149790588816,
+        "attack_f1": 1.0,
+        "precision": 0.8756166511338924,
+        "recall": 0.783611976558733,
+        "pr_auc": 0.8710379516276756,
+        "mcc": 0.806496483055702,
+        "f1_per_class": {
+          "NORMAL": 1.0,
+          "SQLi": 0.5455,
+          "XSS": 0.0,
+          "LFI": 0.8333,
+          "Command_Injection": 0.775,
+          "Bot": 0.9268,
+          "Scanner": 0.7273
+        },
+        "report": "(see log)"
+      }
+    },
+    "Minimal": {
+      "LSTM": {
+        "f1_macro": 0.421810832786065,
+        "attack_f1": 0.6292834890965732,
+        "precision": 0.5075819450485354,
+        "recall": 0.3844291798387844,
+        "pr_auc": 0.43524536918394596,
+        "mcc": 0.4443256058536609,
+        "f1_per_class": {
+          "NORMAL": 0.8772,
+          "SQLi": 0.6588,
+          "XSS": 0.0,
+          "LFI": 0.3182,
+          "Command_Injection": 0.0,
+          "Bot": 0.3314,
+          "Scanner": 0.3452
+        },
+        "report": "(see log)"
+      },
+      "Transformer": {
+        "f1_macro": 0.3820636066970912,
+        "attack_f1": 0.6057385759829969,
+        "precision": 0.5103941077628992,
+        "recall": 0.3567599386581905,
+        "pr_auc": 0.44386158967368133,
+        "mcc": 0.41943563436959364,
+        "f1_per_class": {
+          "NORMAL": 0.8733,
+          "SQLi": 0.6788,
+          "XSS": 0.0,
+          "LFI": 0.0469,
+          "Command_Injection": 0.0182,
+          "Bot": 0.335,
+          "Scanner": 0.3402
+        },
+        "report": "(see log)"
+      },
+      "GNN": {
+        "f1_macro": 0.39835821524335047,
+        "attack_f1": 0.5527638190954773,
+        "precision": 0.6730255297742564,
+        "recall": 0.4169003969646565,
+        "pr_auc": 0.4486737112404248,
+        "mcc": 0.3391274451135358,
+        "f1_per_class": {
+          "NORMAL": 0.454,
+          "SQLi": 0.5882,
+          "XSS": 0.0,
+          "LFI": 0.4286,
+          "Command_Injection": 0.4194,
+          "Bot": 0.4,
+          "Scanner": 0.1
+        },
+        "report": "(see log)"
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+<title>GNN Session Coverage</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #fafaf8;
+  --surface-1: #ffffff;
+  --surface-2: #f1f0ec;
+  --border: #e2e0d8;
+  --text-primary: #17160f;
+  --text-secondary: #55534a;
+  --text-muted: #8b8878;
+  --accent: #2a78d6;
+  --s-bot: #2a78d6;
+  --s-cmdi: #eb6834;
+  --s-lfi: #1baf7a;
+  --s-sqli: #eda100;
+  --s-scanner: #e87ba4;
+  --s-xss: #008300;
+  --normal: #4a3aa7;
+  --warn-bg: #fbe9d9;
+  --warn-border: #e0aa66;
+  --warn-text: #6b4310;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #14140f;
+    --surface-1: #1c1c16;
+    --surface-2: #262620;
+    --border: #3a3930;
+    --text-primary: #f5f4ec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8b8878;
+    --accent: #3987e5;
+    --s-bot: #3987e5;
+    --s-cmdi: #d95926;
+    --s-lfi: #199e70;
+    --s-sqli: #c98500;
+    --s-scanner: #d55181;
+    --s-xss: #35a835;
+    --normal: #9085e9;
+    --warn-bg: #3a2a12;
+    --warn-border: #8a6320;
+    --warn-text: #f0c98a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #14140f;
+  --surface-1: #1c1c16;
+  --surface-2: #262620;
+  --border: #3a3930;
+  --text-primary: #f5f4ec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8b8878;
+  --accent: #3987e5;
+  --s-bot: #3987e5;
+  --s-cmdi: #d95926;
+  --s-lfi: #199e70;
+  --s-sqli: #c98500;
+  --s-scanner: #d55181;
+  --s-xss: #35a835;
+  --normal: #9085e9;
+  --warn-bg: #3a2a12;
+  --warn-border: #8a6320;
+  --warn-text: #f0c98a;
+}
+
+.viz-root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 0 0 64px 0;
+}
+.viz-root * { box-sizing: border-box; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px; }
+
+.hero { margin-bottom: 40px; }
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px 0; font-weight: 600;
+}
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px 0; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.55; margin: 0; }
+
+section { margin-bottom: 48px; }
+h2 { font-size: 20px; margin: 0 0 6px 0; letter-spacing: -0.005em; }
+.section-note { font-size: 14px; color: var(--text-secondary); max-width: 680px; line-height: 1.55; margin: 0 0 20px 0; }
+
+/* dataset cards */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.card-meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.stack > span { display: block; height: 100%; }
+.legend-mini { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--text-secondary); }
+.legend-mini .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.card-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* chart panels */
+.panel {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px 20px 12px; margin-bottom: 16px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+.panel-title { font-size: 14px; font-weight: 600; }
+.panel-range { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 8px 0; }
+.legend .item { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.axis-label { font-size: 10px; fill: var(--text-muted); font-family: "JetBrains Mono", ui-monospace, monospace; }
+.gridline { stroke: var(--border); stroke-width: 1; }
+.tooltip {
+  position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; transition: opacity 0.1s; z-index: 5; white-space: nowrap;
+}
+.tooltip .t-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.tooltip .t-row { display: flex; justify-content: space-between; gap: 10px; }
+.tooltip .t-row .sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+.chart-wrap { position: relative; }
+.crosshair { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+
+.gap-note {
+  display: flex; align-items: flex-start; gap: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border);
+  border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--warn-text); line-height: 1.5; margin-top: 10px;
+}
+.gap-note svg { flex-shrink: 0; margin-top: 2px; }
+
+/* GNN diagram */
+.gnn-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+.diagram { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.stat-col { display: flex; flex-direction: column; gap: 12px; }
+.stat-block { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.stat-block .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.stat-block .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: 600; }
+.stat-block .value .of { font-size: 15px; color: var(--text-muted); font-weight: 400; }
+.stat-block .foot { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+.bar-compare { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.bar-row .barbg { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar-row .barfill { height: 100%; border-radius: 4px; }
+.bar-row .n { font-family: "JetBrains Mono", ui-monospace, monospace; text-align: right; color: var(--text-secondary); }
+
+table.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.compare-table th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--border); }
+table.compare-table td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.compare-table tr:last-child td { border-bottom: none; }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.pill.risk { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+.foot-note { font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px; line-height: 1.6; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+@media (max-width: 720px) {
+  .card-row { grid-template-columns: 1fr; }
+  .gnn-layout { grid-template-columns: 1fr; }
+}
+</style>
+<div class="viz-root"><div class="wrap" style="padding-top:32px;">
+  <p class="eyebrow">Q4 支援素材 · GNN 到底用了哪些資料</p>
+  <h1 style="font-size:24px;">GraphSAGE 實際訓練與評分的資料量</h1>
+  <p class="sub">每個 IP 派生的 session 被轉成一張圖（前 10 筆請求、時序邊 + 同 URL 深度相似邊）。少於 2 筆請求的 session 無法建邊，直接被排除——不是刪錯，是圖結構的必然要求。</p>
+  <div class="gnn-layout" style="margin-top:24px;">
+    <div class="diagram">
+      <svg width="100%" height="220" viewBox="0 0 480 220">
+        <text x="10" y="20" class="axis-label" style="font-size:11px; fill:var(--text-secondary); font-weight:600;">session_id (IP), ≥2 requests</text>
+        <g id="gnn-nodes"></g>
+        <text x="10" y="115" class="axis-label" style="font-size:11px; fill:var(--text-secondary); font-weight:600;">GraphSAGE ×2 (mean aggr.) → pool → MLP</text>
+        <rect x="10" y="130" width="150" height="34" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="85" y="151" text-anchor="middle" style="font-size:11px; fill:var(--text-primary); font-family: ui-monospace, monospace;">SAGEConv → SAGEConv</text>
+        <path d="M85 100 L85 130" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#arrow)"/>
+        <rect x="190" y="130" width="120" height="34" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="250" y="151" text-anchor="middle" style="font-size:11px; fill:var(--text-primary); font-family: ui-monospace, monospace;">mean-pool</text>
+        <path d="M160 147 L190 147" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#arrow)"/>
+        <rect x="330" y="130" width="130" height="34" rx="7" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="395" y="151" text-anchor="middle" style="font-size:11px; fill:var(--text-primary); font-family: ui-monospace, monospace;">MLP → 6 classes</text>
+        <path d="M310 147 L330 147" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#arrow)"/>
+        <text x="10" y="195" style="font-size:12px; fill:var(--text-secondary);">Node cap: first 10 requests per session · label = mode() across sampled rows</text>
+        <text x="10" y="212" style="font-size:12px; fill:var(--warn-text);">A session with 1 request never reaches this graph at all.</text>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--text-muted)"/></marker></defs>
+      </svg>
+    </div>
+    <div class="stat-col">
+      <div class="stat-block">
+        <div class="label">Test-set graphs GNN is actually scored on</div>
+        <div class="value">259 <span class="of">of 1,853 sessions</span></div>
+        <div class="bar-compare">
+          <div class="bar-row"><span>GNN (ours)</span><div class="barbg"><div class="barfill" style="width:14%; background:var(--s-cmdi);"></div></div><span class="n">14%</span></div>
+          <div class="bar-row"><span>LSTM/Trans./RF</span><div class="barbg"><div class="barfill" style="width:100%; background:var(--normal);"></div></div><span class="n">100%</span></div>
+        </div>
+        <div class="foot">The other three methods are scored on the full test population — GNN's headline F1 Macro (0.963) and theirs are not the same exam.</div>
+      </div>
+      <div class="stat-block">
+        <div class="label">Fair-subset re-comparison (≥2-request sessions only)</div>
+        <div class="value" style="font-size: 18px;">GNN 0.963 ≈ Transformer 0.953 ≈ LSTM 0.949</div>
+        <div class="foot">GNN's lead over the field shrinks from ~6 points to under 1 once every model is judged on the same population. This is already written into the paper's Limitations §V-B.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-note">來源：<span class="mono">models/gnn_model.py</span>、<span class="mono">data/dataset.py::GNNSessionDataset._build_graphs()</span>、論文 Table II 註腳與 Limitations §V-B。獨立單頁，可單獨開啟或投影。</div>
+</div></div>
+<script>
+(function(){
+
+  function resolveVar(v){
+    if (!v.startsWith('var(')) return v;
+    const name = v.slice(4, -1);
+    return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+  }
+
+  function drawGnnNodes(){
+    const g = document.getElementById('gnn-nodes');
+    const ns = 'http://www.w3.org/2000/svg';
+    const positions = [[20,60],[55,45],[55,80],[95,55],[95,90],[130,70]];
+    const edges = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[1,2],[3,4]];
+    edges.forEach(([a,b]) => {
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1', positions[a][0]); line.setAttribute('y1', positions[a][1]);
+      line.setAttribute('x2', positions[b][0]); line.setAttribute('y2', positions[b][1]);
+      line.setAttribute('stroke', resolveVar('var(--border)')); line.setAttribute('stroke-width','1.5');
+      g.appendChild(line);
+    });
+    positions.forEach((p,i) => {
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', i<2?9:7);
+      c.setAttribute('fill', resolveVar(i===0? 'var(--accent)' : 'var(--s-cmdi)'));
+      c.setAttribute('opacity', i===0?'1':'0.85');
+      g.appendChild(c);
+    });
+    const cap = document.createElementNS(ns,'text');
+    cap.setAttribute('x', 155); cap.setAttribute('y', 68);
+    cap.setAttribute('style','font-size:11px; fill:var(--text-muted);');
+    cap.textContent = '≤10 nodes / graph';
+    g.appendChild(cap);
+  }
+  drawGnnNodes();
+})();
+</script>

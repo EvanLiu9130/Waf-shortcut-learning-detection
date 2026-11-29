@@ -1,0 +1,28 @@
+{
+  "D_temp_lowerbound_0.5": {
+    "LSTM": {
+      "temperature": 1.259752869606018,
+      "closed_set_f1": 0.7487510972399831,
+      "open_set_auroc": 0.9916834452613625,
+      "best_threshold": 0.99,
+      "best_fpr": 0.010427589909649924,
+      "best_fnr": 0.38023529411764706
+    },
+    "Transformer": {
+      "temperature": 1.3009415864944458,
+      "closed_set_f1": 0.741210251799584,
+      "open_set_auroc": 0.9853221426688006,
+      "best_threshold": 0.99,
+      "best_fpr": 0.0632310708063835,
+      "best_fnr": 0.00988235294117647
+    },
+    "GNN": {
+      "temperature": 0.5,
+      "closed_set_f1": 0.6056185797579732,
+      "open_set_auroc": 0.95505432528794,
+      "best_threshold": 0.99,
+      "best_fpr": 0.017039056756530398,
+      "best_fnr": 0.5299492385786801
+    }
+  }
+}

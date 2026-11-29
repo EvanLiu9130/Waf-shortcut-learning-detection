@@ -1,0 +1,270 @@
+<title>Kaggle Normal Traffic Volume</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #fafaf8;
+  --surface-1: #ffffff;
+  --surface-2: #f1f0ec;
+  --border: #e2e0d8;
+  --text-primary: #17160f;
+  --text-secondary: #55534a;
+  --text-muted: #8b8878;
+  --accent: #2a78d6;
+  --s-bot: #2a78d6;
+  --s-cmdi: #eb6834;
+  --s-lfi: #1baf7a;
+  --s-sqli: #eda100;
+  --s-scanner: #e87ba4;
+  --s-xss: #008300;
+  --normal: #4a3aa7;
+  --warn-bg: #fbe9d9;
+  --warn-border: #e0aa66;
+  --warn-text: #6b4310;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #14140f;
+    --surface-1: #1c1c16;
+    --surface-2: #262620;
+    --border: #3a3930;
+    --text-primary: #f5f4ec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8b8878;
+    --accent: #3987e5;
+    --s-bot: #3987e5;
+    --s-cmdi: #d95926;
+    --s-lfi: #199e70;
+    --s-sqli: #c98500;
+    --s-scanner: #d55181;
+    --s-xss: #35a835;
+    --normal: #9085e9;
+    --warn-bg: #3a2a12;
+    --warn-border: #8a6320;
+    --warn-text: #f0c98a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #14140f;
+  --surface-1: #1c1c16;
+  --surface-2: #262620;
+  --border: #3a3930;
+  --text-primary: #f5f4ec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8b8878;
+  --accent: #3987e5;
+  --s-bot: #3987e5;
+  --s-cmdi: #d95926;
+  --s-lfi: #199e70;
+  --s-sqli: #c98500;
+  --s-scanner: #d55181;
+  --s-xss: #35a835;
+  --normal: #9085e9;
+  --warn-bg: #3a2a12;
+  --warn-border: #8a6320;
+  --warn-text: #f0c98a;
+}
+
+.viz-root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 0 0 64px 0;
+}
+.viz-root * { box-sizing: border-box; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px; }
+
+.hero { margin-bottom: 40px; }
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px 0; font-weight: 600;
+}
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px 0; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.55; margin: 0; }
+
+section { margin-bottom: 48px; }
+h2 { font-size: 20px; margin: 0 0 6px 0; letter-spacing: -0.005em; }
+.section-note { font-size: 14px; color: var(--text-secondary); max-width: 680px; line-height: 1.55; margin: 0 0 20px 0; }
+
+/* dataset cards */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.card-meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+.stack > span { display: block; height: 100%; }
+.legend-mini { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--text-secondary); }
+.legend-mini .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.card-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* chart panels */
+.panel {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px 20px 12px; margin-bottom: 16px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+.panel-title { font-size: 14px; font-weight: 600; }
+.panel-range { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 8px 0; }
+.legend .item { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.axis-label { font-size: 10px; fill: var(--text-muted); font-family: "JetBrains Mono", ui-monospace, monospace; }
+.gridline { stroke: var(--border); stroke-width: 1; }
+.tooltip {
+  position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; transition: opacity 0.1s; z-index: 5; white-space: nowrap;
+}
+.tooltip .t-date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.tooltip .t-row { display: flex; justify-content: space-between; gap: 10px; }
+.tooltip .t-row .sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+.chart-wrap { position: relative; }
+.crosshair { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+
+.gap-note {
+  display: flex; align-items: flex-start; gap: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border);
+  border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--warn-text); line-height: 1.5; margin-top: 10px;
+}
+.gap-note svg { flex-shrink: 0; margin-top: 2px; }
+
+/* GNN diagram */
+.gnn-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+.diagram { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.stat-col { display: flex; flex-direction: column; gap: 12px; }
+.stat-block { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.stat-block .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.stat-block .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: 600; }
+.stat-block .value .of { font-size: 15px; color: var(--text-muted); font-weight: 400; }
+.stat-block .foot { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+.bar-compare { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.bar-row .barbg { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar-row .barfill { height: 100%; border-radius: 4px; }
+.bar-row .n { font-family: "JetBrains Mono", ui-monospace, monospace; text-align: right; color: var(--text-secondary); }
+
+table.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.compare-table th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--border); }
+table.compare-table td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.compare-table tr:last-child td { border-bottom: none; }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.pill.risk { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+.foot-note { font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px; line-height: 1.6; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+@media (max-width: 720px) {
+  .card-row { grid-template-columns: 1fr; }
+  .gnn-layout { grid-template-columns: 1fr; }
+}
+</style>
+<div class="viz-root"><div class="wrap" style="padding-top:32px;">
+  <p class="eyebrow">Q1 支援素材 · 資料來源時間軸</p>
+  <h1 style="font-size:24px;">Kaggle 正常流量 — 逐小時請求量</h1>
+  <p class="sub">2019-01-22 03:00 → 2019-01-26 20:00，共 10,365,152 筆，全數為 NORMAL 標籤。</p>
+  <div class="panel" style="margin-top:24px;">
+    <div class="panel-head">
+      <div class="panel-title">Kaggle — normal request volume, hourly</div>
+      <div class="panel-range mono">Jan 22, 03:00 → Jan 26, 20:00 · 2019</div>
+    </div>
+    <div class="chart-wrap" id="kaggle-chart-wrap">
+      <svg class="chart" id="kaggle-svg" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="tooltip" id="kaggle-tooltip"></div>
+    </div>
+  </div>
+  <div class="foot-note">來源：<span class="mono">data/raw/kaggle.csv</span>。獨立單頁，可單獨開啟或投影。</div>
+</div></div>
+<script>
+(function(){
+  const kaggleData = [["2019-01-22 03:00:00", 1285], ["2019-01-22 04:00:00", 14471], ["2019-01-22 05:00:00", 14867], ["2019-01-22 06:00:00", 19357], ["2019-01-22 07:00:00", 47800], ["2019-01-22 08:00:00", 95766], ["2019-01-22 09:00:00", 134249], ["2019-01-22 10:00:00", 157091], ["2019-01-22 11:00:00", 164407], ["2019-01-22 12:00:00", 160891], ["2019-01-22 13:00:00", 161199], ["2019-01-22 14:00:00", 146746], ["2019-01-22 15:00:00", 145609], ["2019-01-22 16:00:00", 128842], ["2019-01-22 17:00:00", 113727], ["2019-01-22 18:00:00", 115559], ["2019-01-22 19:00:00", 115582], ["2019-01-22 20:00:00", 106764], ["2019-01-22 21:00:00", 102189], ["2019-01-22 22:00:00", 111339], ["2019-01-22 23:00:00", 103184], ["2019-01-23 00:00:00", 77431], ["2019-01-23 01:00:00", 57002], ["2019-01-23 02:00:00", 28919], ["2019-01-23 03:00:00", 18724], ["2019-01-23 04:00:00", 17573], ["2019-01-23 05:00:00", 15187], ["2019-01-23 06:00:00", 22750], ["2019-01-23 07:00:00", 41329], ["2019-01-23 08:00:00", 81177], ["2019-01-23 09:00:00", 133717], ["2019-01-23 10:00:00", 152070], ["2019-01-23 11:00:00", 169100], ["2019-01-23 12:00:00", 157198], ["2019-01-23 13:00:00", 154560], ["2019-01-23 14:00:00", 151429], ["2019-01-23 15:00:00", 138612], ["2019-01-23 16:00:00", 125123], ["2019-01-23 17:00:00", 127902], ["2019-01-23 18:00:00", 111533], ["2019-01-23 19:00:00", 103714], ["2019-01-23 20:00:00", 109736], ["2019-01-23 21:00:00", 109053], ["2019-01-23 22:00:00", 117247], ["2019-01-23 23:00:00", 107478], ["2019-01-24 00:00:00", 76877], ["2019-01-24 01:00:00", 52966], ["2019-01-24 02:00:00", 30582], ["2019-01-24 03:00:00", 18575], ["2019-01-24 04:00:00", 13587], ["2019-01-24 05:00:00", 11865], ["2019-01-24 06:00:00", 14587], ["2019-01-24 07:00:00", 30460], ["2019-01-24 08:00:00", 71606], ["2019-01-24 09:00:00", 94659], ["2019-01-24 10:00:00", 119912], ["2019-01-24 11:00:00", 136331], ["2019-01-24 12:00:00", 124874], ["2019-01-24 13:00:00", 117220], ["2019-01-24 14:00:00", 113949], ["2019-01-24 15:00:00", 104640], ["2019-01-24 16:00:00", 83741], ["2019-01-24 17:00:00", 86333], ["2019-01-24 18:00:00", 93861], ["2019-01-24 19:00:00", 82589], ["2019-01-24 20:00:00", 83098], ["2019-01-24 21:00:00", 88700], ["2019-01-24 22:00:00", 108831], ["2019-01-24 23:00:00", 98014], ["2019-01-25 00:00:00", 96468], ["2019-01-25 01:00:00", 62715], ["2019-01-25 02:00:00", 37703], ["2019-01-25 03:00:00", 21799], ["2019-01-25 04:00:00", 14993], ["2019-01-25 05:00:00", 12913], ["2019-01-25 06:00:00", 15593], ["2019-01-25 07:00:00", 25976], ["2019-01-25 08:00:00", 40897], ["2019-01-25 09:00:00", 60566], ["2019-01-25 10:00:00", 81948], ["2019-01-25 11:00:00", 91797], ["2019-01-25 12:00:00", 102056], ["2019-01-25 13:00:00", 104636], ["2019-01-25 14:00:00", 101468], ["2019-01-25 15:00:00", 101378], ["2019-01-25 16:00:00", 94829], ["2019-01-25 17:00:00", 96582], ["2019-01-25 18:00:00", 100643], ["2019-01-25 19:00:00", 115621], ["2019-01-25 20:00:00", 116375], ["2019-01-25 21:00:00", 115503], ["2019-01-25 22:00:00", 124942], ["2019-01-25 23:00:00", 105909], ["2019-01-26 00:00:00", 94024], ["2019-01-26 01:00:00", 54824], ["2019-01-26 02:00:00", 29202], ["2019-01-26 03:00:00", 18750], ["2019-01-26 04:00:00", 15857], ["2019-01-26 05:00:00", 15839], ["2019-01-26 06:00:00", 20580], ["2019-01-26 07:00:00", 39068], ["2019-01-26 08:00:00", 92105], ["2019-01-26 09:00:00", 140692], ["2019-01-26 10:00:00", 161828], ["2019-01-26 11:00:00", 169960], ["2019-01-26 12:00:00", 180340], ["2019-01-26 13:00:00", 187021], ["2019-01-26 14:00:00", 178823], ["2019-01-26 15:00:00", 159425], ["2019-01-26 16:00:00", 143255], ["2019-01-26 17:00:00", 124352], ["2019-01-26 18:00:00", 137094], ["2019-01-26 19:00:00", 148743], ["2019-01-26 20:00:00", 62715]];
+
+  function resolveVar(v){
+    if (!v.startsWith('var(')) return v;
+    const name = v.slice(4, -1);
+    return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+  }
+
+  function drawKaggle(){
+    const svg = document.getElementById('kaggle-svg');
+    svg.innerHTML = '';
+    const W = 1000, H = 260, padL = 46, padR = 12, padT = 14, padB = 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const vals = kaggleData.map(d => d[1]);
+    const maxV = Math.max(...vals);
+    const n = kaggleData.length;
+    const x = i => padL + (i/(n-1)) * plotW;
+    const y = v => padT + plotH - (v/maxV) * plotH;
+    const ns = 'http://www.w3.org/2000/svg';
+    for (let g=0; g<=4; g++){
+      const gy = padT + plotH - (g/4)*plotH;
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1', padL); line.setAttribute('x2', W-padR);
+      line.setAttribute('y1', gy); line.setAttribute('y2', gy);
+      line.setAttribute('class','gridline');
+      svg.appendChild(line);
+      const lbl = document.createElementNS(ns,'text');
+      lbl.setAttribute('x', 4); lbl.setAttribute('y', gy+3);
+      lbl.setAttribute('class','axis-label');
+      lbl.textContent = Math.round(maxV*g/4/1000)+'k';
+      svg.appendChild(lbl);
+    }
+    for (let i=0; i<n; i+=24){
+      const lbl = document.createElementNS(ns,'text');
+      lbl.setAttribute('x', x(i)); lbl.setAttribute('y', H-8);
+      lbl.setAttribute('class','axis-label'); lbl.setAttribute('text-anchor','middle');
+      lbl.textContent = kaggleData[i][0].slice(5,10);
+      svg.appendChild(lbl);
+    }
+    let linePath = `M ${x(0)} ${y(vals[0])}`;
+    for (let i=1;i<n;i++){ linePath += ` L ${x(i)} ${y(vals[i])}`; }
+    const areaPath = linePath + ` L ${x(n-1)} ${padT+plotH} L ${x(0)} ${padT+plotH} Z`;
+    const area = document.createElementNS(ns,'path');
+    area.setAttribute('d', areaPath);
+    area.setAttribute('fill', resolveVar('var(--normal)'));
+    area.setAttribute('fill-opacity', '0.12');
+    svg.appendChild(area);
+    const line = document.createElementNS(ns,'path');
+    line.setAttribute('d', linePath);
+    line.setAttribute('fill','none');
+    line.setAttribute('stroke', resolveVar('var(--normal)'));
+    line.setAttribute('stroke-width','2');
+    line.setAttribute('stroke-linejoin','round');
+    line.setAttribute('stroke-linecap','round');
+    svg.appendChild(line);
+    const crosshair = document.createElementNS(ns,'line');
+    crosshair.setAttribute('class','crosshair');
+    crosshair.setAttribute('y1', padT); crosshair.setAttribute('y2', padT+plotH);
+    svg.appendChild(crosshair);
+    const dot = document.createElementNS(ns,'circle');
+    dot.setAttribute('r','4'); dot.setAttribute('fill', resolveVar('var(--normal)'));
+    dot.setAttribute('opacity','0'); dot.setAttribute('stroke', resolveVar('var(--surface-1)')); dot.setAttribute('stroke-width','2');
+    svg.appendChild(dot);
+    const wrap = document.getElementById('kaggle-chart-wrap');
+    const tooltip = document.getElementById('kaggle-tooltip');
+    svg.addEventListener('mousemove', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) / rect.width * W;
+      let i = Math.round((mx - padL) / plotW * (n-1));
+      i = Math.max(0, Math.min(n-1, i));
+      crosshair.setAttribute('x1', x(i)); crosshair.setAttribute('x2', x(i)); crosshair.setAttribute('opacity','1');
+      dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(vals[i])); dot.setAttribute('opacity','1');
+      tooltip.innerHTML = `<div class="t-date">${kaggleData[i][0]}</div><div class="t-row"><span><span class="sw" style="background:${resolveVar('var(--normal)')}"></span>requests</span><span class="mono">${vals[i].toLocaleString()}</span></div>`;
+      tooltip.style.opacity = '1';
+      const wrapRect = wrap.getBoundingClientRect();
+      let left = (e.clientX - wrapRect.left) + 12;
+      if (left + 160 > wrapRect.width) left = (e.clientX - wrapRect.left) - 160;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = ((e.clientY - wrapRect.top) - 40) + 'px';
+    });
+    svg.addEventListener('mouseleave', () => { tooltip.style.opacity='0'; crosshair.setAttribute('opacity','0'); dot.setAttribute('opacity','0'); });
+  }
+  drawKaggle();
+  window.addEventListener('resize', drawKaggle);
+})();
+</script>

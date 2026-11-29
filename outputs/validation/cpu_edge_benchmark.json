@@ -1,0 +1,20 @@
+{
+  "LSTM": {
+    "n_params": 263503,
+    "checkpoint_mb": 1.009,
+    "cpu_1thread_ms_per_request": 0.3785,
+    "n_iters": 200
+  },
+  "Transformer": {
+    "n_params": 826191,
+    "checkpoint_mb": 3.179,
+    "cpu_1thread_ms_per_request": 0.8092,
+    "n_iters": 200
+  },
+  "GNN": {
+    "n_params": 106319,
+    "checkpoint_mb": 0.412,
+    "cpu_1thread_ms_per_request": 0.3123,
+    "n_iters": 200
+  }
+}

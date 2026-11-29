@@ -1,0 +1,37 @@
+{
+  "RuleBasedWAF": {
+    "f1_macro": 0.11652068137874821,
+    "attack_f1": 0.15983881799865682,
+    "precision": 0.09409166031019578,
+    "recall": 0.16788321167883213,
+    "pr_auc": 0.0,
+    "mcc": 0.07466238009717865,
+    "f1_per_class": {
+      "NORMAL": 0.6867,
+      "SQLi": 0.0,
+      "XSS": 0.0,
+      "LFI": 0.0,
+      "Command_Injection": 0.0,
+      "Bot": 0.0,
+      "Scanner": 0.0124
+    }
+  },
+  "RandomForest": {
+    "f1_macro": 0.8811980418938528,
+    "attack_f1": 0.995274445656125,
+    "precision": 0.8825038490044177,
+    "recall": 0.8829694346393223,
+    "pr_auc": 0.9291301463235784,
+    "mcc": 0.8952553132466464,
+    "f1_per_class": {
+      "NORMAL": 0.9952,
+      "SQLi": 0.8303,
+      "XSS": 0.0,
+      "LFI": 0.8054,
+      "Command_Injection": 0.8423,
+      "Bot": 0.9891,
+      "Scanner": 0.8249
+    }
+  },
+  "note": "RuleBasedWAF = ModSecurity CRS keyword simulation; no training required. RandomForest = tabular ML; same features as deep learning but no session context. Compare with results_A.json LSTM/Transformer/GNN for SOTA uplift."
+}

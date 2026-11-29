@@ -1,0 +1,196 @@
+{
+  "note": "Source label (Kaggle vs OWASP) is mathematically identical to the attack label (NORMAL vs ATTACK) by dataset construction, so no separate source-classifier was trained. Part A reports categorical vocabulary overlap between Kaggle(NORMAL) and OWASP(ATTACK) rows. Part B reports RandomForest ablations restricted to subsets of features to probe whether non-semantic artifact features alone predict the label.",
+  "part_a_vocab_overlap": {
+    "request_method": {
+      "n_unique_kaggle": 4,
+      "n_unique_owasp": 6,
+      "n_shared": 3,
+      "jaccard": 0.428571,
+      "frac_owasp_values_also_in_kaggle": 0.5,
+      "frac_kaggle_values_also_in_owasp": 0.75,
+      "top5_kaggle": {
+        "GET": 6784,
+        "POST": 51,
+        "HEAD": 14,
+        "OPTIONS": 1
+      },
+      "top5_owasp": {
+        "GET": 5124,
+        "POST": 1706,
+        "HEAD": 16,
+        "PROPFIND": 2,
+        "CONNECT": 1
+      }
+    },
+    "status_code": {
+      "n_unique_kaggle": 7,
+      "n_unique_owasp": 11,
+      "n_shared": 5,
+      "jaccard": 0.384615,
+      "frac_owasp_values_also_in_kaggle": 0.454545,
+      "frac_kaggle_values_also_in_owasp": 0.714286,
+      "top5_kaggle": {
+        "200": 6622,
+        "302": 110,
+        "404": 37,
+        "304": 34,
+        "499": 26
+      },
+      "top5_owasp": {
+        "404": 2796,
+        "403": 2015,
+        "301": 1093,
+        "503": 536,
+        "302": 147
+      }
+    },
+    "content_type": {
+      "n_unique_kaggle": 1,
+      "n_unique_owasp": 19,
+      "n_shared": 1,
+      "jaccard": 0.052632,
+      "frac_owasp_values_also_in_kaggle": 0.052632,
+      "frac_kaggle_values_also_in_owasp": 1.0,
+      "top5_kaggle": {
+        "unknown": 6850
+      },
+      "top5_owasp": {
+        "unknown": 5348,
+        "application/x-www-form-urlencoded": 992,
+        "multipart/form-data": 277,
+        "application/json": 74,
+        "text/html": 68
+      }
+    },
+    "user_agent": {
+      "n_unique_kaggle": 1388,
+      "n_unique_owasp": 815,
+      "n_shared": 57,
+      "jaccard": 0.026561,
+      "frac_owasp_values_also_in_kaggle": 0.069939,
+      "frac_kaggle_values_also_in_owasp": 0.041066,
+      "top5_kaggle": {
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH": 593,
+        "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHT": 557,
+        "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gec": 542,
+        "Mozilla/5.0 (Windows NT 6.1; rv:64.0) Gecko/20100101 Firefox/64.": 292,
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:64.0) Gecko/2010010": 259
+      },
+      "top5_owasp": {
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH": 1668,
+        "Mozilla/5.0 (compatible; BLEXBot/1.0; +https://help.seranking.co": 820,
+        "unknown": 437,
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWe": 302,
+        "Mozilla/5.0 (Linux; Android 7.0; SM-G892A Bulid/NRD90M; wv) Appl": 268
+      }
+    },
+    "referrer": {
+      "n_unique_kaggle": 2781,
+      "n_unique_owasp": 173,
+      "n_shared": 3,
+      "jaccard": 0.001017,
+      "frac_owasp_values_also_in_kaggle": 0.017341,
+      "frac_kaggle_values_also_in_owasp": 0.001079,
+      "top5_kaggle": {
+        "": 688,
+        "https://www.zanbil.ir/": 293,
+        "https://znbl.ir/static/bundle-bundle_site_head.css": 239,
+        "https://www.zanbil.ir/browse/home-appliances/%D9%84%D9%88%D8%A7%": 169,
+        "https://www.zanbil.ir/m": 92
+      },
+      "top5_owasp": {
+        "": 5791,
+        "https://d_aac61dd9c6.hu/": 352,
+        "www.google.com": 272,
+        "https://d_797a80905e.hu/wp-login.php": 56,
+        "https://d_efdff18849.hu/2015/03/12/gyogyithato-lehet-a-sugarbete": 13
+      }
+    }
+  },
+  "part_b_rf_ablation": {
+    "Full_features_control": {
+      "f1_macro": 0.8811980418938528,
+      "attack_f1": 0.995274445656125,
+      "precision": 0.8825038490044177,
+      "recall": 0.8829694346393223,
+      "pr_auc": 0.9291301463235784,
+      "mcc": 0.8952553132466464,
+      "f1_per_class": {
+        "NORMAL": 0.9952,
+        "SQLi": 0.8303,
+        "XSS": 0.0,
+        "LFI": 0.8054,
+        "Command_Injection": 0.8423,
+        "Bot": 0.9891,
+        "Scanner": 0.8249
+      },
+      "n_features": 9,
+      "cont_features": [
+        "url_depth",
+        "query_string_len",
+        "post_body_len",
+        "inter_request_time"
+      ],
+      "cat_features": [
+        "request_method",
+        "status_code",
+        "content_type",
+        "user_agent",
+        "referrer"
+      ]
+    },
+    "Artifact_only_method_contenttype": {
+      "f1_macro": 0.22645057970753082,
+      "attack_f1": 0.665854846566001,
+      "precision": 0.457727749774456,
+      "recall": 0.3238441047701697,
+      "pr_auc": 0.3082250538417837,
+      "mcc": 0.22809378046062975,
+      "f1_per_class": {
+        "NORMAL": 0.0029,
+        "SQLi": 0.626,
+        "XSS": 0.0,
+        "LFI": 0.0,
+        "Command_Injection": 0.0893,
+        "Bot": 0.2073,
+        "Scanner": 0.4332
+      },
+      "n_features": 2,
+      "cont_features": [],
+      "cat_features": [
+        "request_method",
+        "content_type"
+      ]
+    },
+    "All_except_status_code": {
+      "f1_macro": 0.8342307845145257,
+      "attack_f1": 0.9608741628480789,
+      "precision": 0.8277829476580664,
+      "recall": 0.8486710288368197,
+      "pr_auc": 0.889675915443966,
+      "mcc": 0.8322921703269468,
+      "f1_per_class": {
+        "NORMAL": 0.958,
+        "SQLi": 0.7644,
+        "XSS": 0.0,
+        "LFI": 0.6928,
+        "Command_Injection": 0.8225,
+        "Bot": 0.9872,
+        "Scanner": 0.7805
+      },
+      "n_features": 8,
+      "cont_features": [
+        "url_depth",
+        "query_string_len",
+        "post_body_len",
+        "inter_request_time"
+      ],
+      "cat_features": [
+        "request_method",
+        "content_type",
+        "user_agent",
+        "referrer"
+      ]
+    }
+  }
+}
